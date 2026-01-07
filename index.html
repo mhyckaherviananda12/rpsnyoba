@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Generator RPS dengan AI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      padding: 30px;
+    }
+    .card {
+      background: white;
+      padding: 25px;
+      max-width: 600px;
+      margin: auto;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,.1);
+    }
+    h2 {
+      text-align: center;
+    }
+    input, textarea, select, button {
+      width: 100%;
+      margin-top: 10px;
+      padding: 10px;
+      font-size: 14px;
+    }
+    button {
+      background: #4f46e5;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background: #3730a3;
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+  <h2>Generator RPS (AI)</h2>
+
+  <input id="sekolah" placeholder="Nama Sekolah">
+  <input id="guru" placeholder="Nama Guru">
+  <input id="kepsek" placeholder="Nama Kepala Sekolah">
+  <input id="mapel" placeholder="Mata Pelajaran">
+  <input id="kelas" placeholder="Kelas / Semester">
+
+  <select id="kurikulum">
+    <option value="Kurikulum Merdeka">Kurikulum Merdeka</option>
+    <option value="Kurikulum 2013">Kurikulum 2013</option>
+  </select>
+
+  <textarea id="ide" rows="4" placeholder="Ide / Fokus Materi (contoh: pengenalan algoritma dan logika dasar)"></textarea>
+
+  <button onclick="buatRPS()">Buat RPS dengan ChatGPT</button>
+</div>
+
+<script>
+function buatRPS() {
+  const sekolah = document.getElementById("sekolah").value;
+  const guru = document.getElementById("guru").value;
+  const kepsek = document.getElementById("kepsek").value;
+  const mapel = document.getElementById("mapel").value;
+  const kelas = document.getElementById("kelas").value;
+  const kurikulum = document.getElementById("kurikulum").value;
+  const ide = document.getElementById("ide").value;
+
+  const prompt = `
+Kamu adalah guru profesional Indonesia.
+
+Buatkan dokumen RENCANA PEMBELAJARAN SEMESTER (RPS)
+dalam format Microsoft Word (.docx) dengan struktur resmi dan rapi.
+
+Data:
+- Nama Sekolah: ${sekolah}
+- Nama Guru: ${guru}
+- Nama Kepala Sekolah: ${kepsek}
+- Mata Pelajaran: ${mapel}
+- Kelas/Semester: ${kelas}
+- Kurikulum: ${kurikulum}
+- Ide Fokus Materi: ${ide}
+
+Struktur dokumen WAJIB:
+1. Halaman Judul (center, bold)
+2. Identitas Sekolah (tabel)
+3. Deskripsi Mata Pelajaran
+4. Capaian Pembelajaran
+5. Tujuan Pembelajaran
+6. Materi Pembelajaran
+7. Metode & Model Pembelajaran
+8. Langkah-langkah Pembelajaran
+9. Sistem Penilaian
+10. Penutup
+
+Gunakan bahasa resmi, akademik, dan sesuai standar pendidikan Indonesia.
+Berikan hasil dalam bentuk file Microsoft Word (.docx) yang dapat diunduh.
+`;
+
+  const url = "https://chat.openai.com/?q=" + encodeURIComponent(prompt);
+  window.open(url, "_blank");
+}
+</script>
+
+</body>
+</html>
